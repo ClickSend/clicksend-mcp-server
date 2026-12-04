@@ -10,6 +10,7 @@ export function loadOpenApiSpec(filePath: string) {
     injectUserDateRequestParameter(spec);
     return spec;
   } catch (error: any) {
+    console.error(`Error loading OpenAPI spec: ${error.message}`);
     if (process.env.NODE_ENV !== 'test') {
       process.exit(1);
     }
@@ -64,6 +65,7 @@ export function openapiToZod(schema: any, fullSpec: any): any {
               .describe('Filter by event severity');
           }
           
+          console.error(`Failed to resolve reference: ${schema.$ref}, segment: ${segment}`);
           return z.any().describe(`Failed reference: ${schema.$ref}`);
         }
         referenced = referenced[segment];
@@ -73,6 +75,7 @@ export function openapiToZod(schema: any, fullSpec: any): any {
     }
     
     // Handle other reference formats if needed
+    console.error(`Unsupported reference format: ${schema.$ref}`);
     return z.any().describe(`Unsupported reference: ${schema.$ref}`);
   }
   

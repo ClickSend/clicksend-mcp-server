@@ -35,6 +35,7 @@ export async function main() {
     await server.connect(transport);
 
   } catch (error) {
+    console.error("Error:", error);
   }
 }
 

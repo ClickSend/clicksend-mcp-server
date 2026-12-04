@@ -12,6 +12,7 @@ export function generateToolsFromOpenApiSpecs(server: McpServer, openApiSpec: an
       const operationDetails = yaml.getOperationDetails(openApiSpec, method, path);
       
       if (!operationDetails) {
+        console.warn(`Could not match endpoint: ${method} ${path} in OpenAPI spec`);
         continue;
       }
       
@@ -24,6 +25,7 @@ export function generateToolsFromOpenApiSpecs(server: McpServer, openApiSpec: an
       // makeTestRequest(paramsSchema, method, path, operation, {"messages":[{"body":"Hi from mcp","to":"+61478390955"}]})
       
     } catch (error: any) {
+      console.error(`Failed to process endpoint ${endpoint}: ${error.message}`);
     }
   }
 
