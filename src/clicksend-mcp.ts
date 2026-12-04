@@ -35,7 +35,6 @@ export async function main() {
     await server.connect(transport);
 
   } catch (error) {
-    process.exitCode = 1;
   }
 }
 

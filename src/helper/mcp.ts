@@ -7,20 +7,24 @@ import type { SmsMessage } from '../types/message.ts';
 
 export function generateToolsFromOpenApiSpecs(server: McpServer, openApiSpec: any, endpoints: string[]) {  
   for (const endpoint of endpoints) {
-    const [method, path] = endpoint.split(' ');
-    const operationDetails = yaml.getOperationDetails(openApiSpec, method, path);
-    
-    if (!operationDetails) {
-      continue;
+    try {
+      const [method, path] = endpoint.split(' ');
+      const operationDetails = yaml.getOperationDetails(openApiSpec, method, path);
+      
+      if (!operationDetails) {
+        continue;
+      }
+      
+      const { operation, operationId } = operationDetails;
+      const paramsSchema = yaml.buildParamsSchema(operation, openApiSpec);
+      const toolId = sanitizeToolId(operationId);
+      const toolDescription = operation.summary || `${method.toUpperCase()} ${path}`;
+      
+      registerTool(server, toolId, toolDescription, paramsSchema, method, path, operation);
+      // makeTestRequest(paramsSchema, method, path, operation, {"messages":[{"body":"Hi from mcp","to":"+61478390955"}]})
+      
+    } catch (error: any) {
     }
-    
-    const { operation, operationId } = operationDetails;
-    const paramsSchema = yaml.buildParamsSchema(operation, openApiSpec);
-    const toolId = sanitizeToolId(operationId);
-    const toolDescription = operation.summary || `${method.toUpperCase()} ${path}`;
-    
-    registerTool(server, toolId, toolDescription, paramsSchema, method, path, operation);
-    // makeTestRequest(paramsSchema, method, path, operation, {"messages":[{"body":"Hi from mcp","to":"+61478390955"}]})
   }
 
   return;
