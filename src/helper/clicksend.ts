@@ -22,7 +22,6 @@ export async function makeClickSendRequest(method: string, path: string, data = 
     };
 
     // Create and send the HTTP request
-    console.error("Making request: " + JSON.stringify(options));
     const req = https.request(options, (res) => {
       let responseData = "";
       
@@ -33,8 +32,6 @@ export async function makeClickSendRequest(method: string, path: string, data = 
       res.on("end", () => {
         try {
           const parsedData = JSON.parse(responseData);
-          console.error('Response:');
-          console.error(responseData);
           if (res.statusCode && res.statusCode >= 200 && res.statusCode < 300) {
             resolve(parsedData);
           } else {
@@ -51,8 +48,6 @@ export async function makeClickSendRequest(method: string, path: string, data = 
     });
     
     if (data && method !== "GET") {
-      console.error(data);
-      console.error(JSON.stringify(data));
       req.write(JSON.stringify(data));
     }
     
